@@ -1,0 +1,64 @@
+<header class="top">
+  <h1>SL Benfica</h1>
+  <nav>
+    <button [class.active]="tab() === 'upcoming'" (click)="select('upcoming')">Prochains matchs</button>
+    <button [class.active]="tab() === 'results'" (click)="select('results')">Résultats</button>
+    <button [class.active]="tab() === 'squad'" (click)="select('squad')">Effectif</button>
+  </nav>
+</header>
+
+<main>
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (tab() === 'upcoming') {
+    <ul class="fixtures">
+      @for (f of upcoming(); track f.id) {
+        <li>
+          <span class="league">{{ f.league }} · {{ f.status === 'SCHEDULED' ? (f.date | date: 'dd/MM/yyyy' : 'UTC') + ' (heure à confirmer)' : (f.date | date: 'dd/MM/yyyy HH:mm') }}</span>
+          <div class="match">
+            <span class="team"><img [src]="f.home.logo" alt="" />{{ f.home.name }}</span>
+            <span class="vs">vs</span>
+            <span class="team"><img [src]="f.away.logo" alt="" />{{ f.away.name }}</span>
+          </div>
+        </li>
+      } @empty {
+        @if (!loading()) { <li>Aucun match à venir.</li> }
+      }
+    </ul>
+  }
+
+  @if (tab() === 'results') {
+    <ul class="fixtures">
+      @for (f of results(); track f.id) {
+        <li>
+          <span class="league">{{ f.league }} · {{ f.date | date: 'dd/MM/yyyy' }}</span>
+          <div class="match">
+            <span class="team"><img [src]="f.home.logo" alt="" />{{ f.home.name }}</span>
+            <span class="score">{{ f.score.home ?? '-' }} – {{ f.score.away ?? '-' }}</span>
+            <span class="team"><img [src]="f.away.logo" alt="" />{{ f.away.name }}</span>
+          </div>
+        </li>
+      } @empty {
+        @if (!loading()) { <li>Aucun résultat disponible.</li> }
+      }
+    </ul>
+  }
+
+  @if (tab() === 'squad') {
+    <ul class="squad">
+      @for (p of squad(); track p.id) {
+        <li>
+          <img [src]="p.photo" alt="" />
+          <div>
+            <strong>{{ p.name }}</strong>
+            <span>{{ p.position }} · {{ p.age }} ans{{ p.number ? ' · n°' + p.number : '' }}</span>
+          </div>
+        </li>
+      } @empty {
+        @if (!loading()) { <li>Effectif indisponible.</li> }
+      }
+    </ul>
+  }
+</main>

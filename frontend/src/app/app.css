@@ -1,0 +1,119 @@
+:host {
+  display: block;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 3px solid #e2001a;
+  padding-bottom: 0.75rem;
+}
+
+h1 {
+  margin: 0;
+  color: #e2001a;
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+nav button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+
+nav button.active {
+  background: #e2001a;
+  color: #fff;
+  border-color: #e2001a;
+}
+
+.error {
+  color: #b00020;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.fixtures li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.league {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.match {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.team:last-child {
+  justify-content: flex-end;
+}
+
+.team img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.score,
+.vs {
+  font-weight: 600;
+  min-width: 3.5rem;
+  text-align: center;
+}
+
+.squad li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.squad img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.squad div {
+  display: flex;
+  flex-direction: column;
+}
+
+.squad span {
+  font-size: 0.85rem;
+  color: #666;
+}
