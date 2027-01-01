@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { FootballController } from './football.controller';
-import { FootballService } from './football.service';
+import { FootballController } from './football.controller.js';
+import { FootballService } from './football.service.js';
 
 @Module({
   controllers: [FootballController],

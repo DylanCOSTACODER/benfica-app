@@ -1,5 +1,5 @@
 import { Controller, Get, Header, Inject } from '@nestjs/common';
-import { FootballService } from './football.service';
+import { FootballService } from './football.service.js';
 
 // Cache partagé du CDN (Vercel) : économise le quota des API gratuites.
 // Le navigateur, lui, redemande toujours la version à jour.
